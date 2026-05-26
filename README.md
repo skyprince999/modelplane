@@ -154,4 +154,23 @@ Access the services via `http://localhost:8080` (MLFlow) and `http://localhost:8
 
 #### For Windows
 
-<TODO>
+1. Install Docker Desktop following the [official instructions](https://docs.docker.com/desktop/setup/install/windows-install/).
+
+2. Open PowerShell in the repository directory.
+
+3. Start the services:
+   ```powershell
+   .\start_services.ps1 -d
+   ```
+   For CLI-only usage (no Jupyter):
+   ```powershell
+   .\start_services.ps1 -d -NoJupyter
+   ```
+
+_Note: The script will create three folders `../modelplane-flights`, `mlruns` and `flightpaths/.cache`_
+
+Jupyter notebook will be available at port: 8888
+
+MLFlow dashboard will be available at port: 8080
+
+> **Jupyter against remote MLFlow:** Fill in your credentials in `.env.jupyteronly`, then run `.\start_jupyter.ps1 -d` instead.
