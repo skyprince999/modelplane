@@ -127,9 +127,30 @@ Jupyter notebook will be available at port: 8888
 
 MLFlow dashboard will be available at port: 8080
 
-#### For Linux
+#### For Linux (including WSL2 on Windows)
 
-<TODO>
+1. Install Docker Engine following the [official instructions](https://docs.docker.com/engine/install/ubuntu/) for your distribution. For WSL2, Docker Desktop is also supported.
+
+2. For WSL2 users: ensure Docker is running. If using Docker Engine (not Docker Desktop), start it with:
+   ```bash
+   sudo service docker start
+   ```
+
+3. Start the services:
+   ```bash
+   ./start_services.sh -d
+   ```
+
+_Note: The script will create three folders ../modelplane-flights, /mlruns and /flightpaths/.cache_
+
+Jupyter notebook will be available at port: 8888
+
+MLFlow dashboard will be available at port: 8080
+
+> **WSL2 note:** 
+
+Uncomment line 44 in the docker-compose file for running on WSL2. MLFlow does an exact string match for the `Host` header. after making the
+Access the services via `http://localhost:8080` (MLFlow) and `http://localhost:8888` (Jupyter) from your Windows browser. Docker Desktop automatically handles port forwarding; with Docker Engine alone you may need to use the WSL2 VM's IP address instead.
 
 #### For Windows
 

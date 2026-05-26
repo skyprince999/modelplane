@@ -41,6 +41,10 @@ services:
         --host 0.0.0.0
         --port 8080
         --allowed-hosts 'mlflow:*,localhost:*,127.0.0.1:*'
+#       --allowed-hosts '*' 
+#Uncomment above and comment the line above it to allow connections from any host (not recommended for production)
+#This can be used if you want to connect to mlflow server from outside the docker network, e.g. from your host machine or another machine in the same network.
+
     ports:
       - "8080:8080"
     healthcheck:
